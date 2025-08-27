@@ -1,9 +1,11 @@
 package one.digitalinnovation.gof;
 
 import one.digitalinnovation.gof.facade.Facade;
-import one.digitalinnovation.gof.singleton.SingletonEager;
-import one.digitalinnovation.gof.singleton.SingletonLazy;
-import one.digitalinnovation.gof.singleton.SingletonLazyHolder;
+
+import one.digitalinnovation.gof.singleton.N2SingletonEager;
+import one.digitalinnovation.gof.singleton.N1SingletonLazy;
+import one.digitalinnovation.gof.singleton.N3SingletonLazyHolder;
+
 import one.digitalinnovation.gof.strategy.Comportamento;
 import one.digitalinnovation.gof.strategy.ComportamentoAgressivo;
 import one.digitalinnovation.gof.strategy.ComportamentoDefensivo;
@@ -13,43 +15,60 @@ import one.digitalinnovation.gof.strategy.Robo;
 public class Test {
 
 	public static void main(String[] args) {
-		
+
 		// Singleton
-		
-		SingletonLazy lazy = SingletonLazy.getInstancia();
+		// Em todos os casos (Lazy, Eager e LazyHolder), a reatribuição da variável
+		// com uma instância deve retonar o mesmo endereço de memória, visto que
+		// trata-se da mesma instância em todos os casos
+
+		N1SingletonLazy lazy = N1SingletonLazy.getInstancia();
 		System.out.println(lazy);
-		lazy = SingletonLazy.getInstancia();
+		lazy = N1SingletonLazy.getInstancia();
 		System.out.println(lazy);
-		
-		SingletonEager eager = SingletonEager.getInstancia();
+
+		N2SingletonEager eager = N2SingletonEager.getInstancia();
 		System.out.println(eager);
-		eager = SingletonEager.getInstancia();
+		eager = N2SingletonEager.getInstancia();
 		System.out.println(eager);
-		
-		SingletonLazyHolder lazyHolder = SingletonLazyHolder.getInstancia();
+
+		N3SingletonLazyHolder lazyHolder = N3SingletonLazyHolder.getInstancia();
 		System.out.println(lazyHolder);
-		lazyHolder = SingletonLazyHolder.getInstancia();
+		lazyHolder = N3SingletonLazyHolder.getInstancia();
 		System.out.println(lazyHolder);
-		
+
 		// Strategy
-		
+
+		// Instanciação dos objetos a partir da interface Comportamento (polimorfismo)
 		Comportamento defensivo = new ComportamentoDefensivo();
 		Comportamento normal = new ComportamentoNormal();
 		Comportamento agressivo = new ComportamentoAgressivo();
-		
+
+		// Instanciação do objeto robô (Contexto)
 		Robo robo = new Robo();
+
+		// Objeto Robô tem seu atributo Comportamento configurado
+		// como ComportamentoNormal
 		robo.setComportamento(normal);
+
+		// O objeto chama o método mover, que passa o método
+		// para o atributo Comportamento, como este está configurado
+		// como "Normal" a implementação de Mover em ComportamentoNormal
+		// será executada
 		robo.mover();
 		robo.mover();
+
+		// Mesma coisa com comportamento defensivo
 		robo.setComportamento(defensivo);
 		robo.mover();
+
+		// Mesma coisa com comportamento agressivo
 		robo.setComportamento(agressivo);
 		robo.mover();
 		robo.mover();
 		robo.mover();
-		
+
 		// Facade
-		
+
 		Facade facade = new Facade();
 		facade.migrarCliente("Venilton", "14801788");
 	}

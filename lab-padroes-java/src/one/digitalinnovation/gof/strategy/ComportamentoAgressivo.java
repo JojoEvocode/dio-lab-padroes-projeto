@@ -1,5 +1,6 @@
 package one.digitalinnovation.gof.strategy;
 
+// Classe que implementa a interface para movimentação agressiva
 public class ComportamentoAgressivo implements Comportamento {
 
 	@Override
